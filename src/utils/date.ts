@@ -12,5 +12,6 @@ export const formatTime = (iso: string) => new Date(iso).toLocaleTimeString('pt-
 
 export function formatLongDate(key: string): string {
   const [y, m, d] = key.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })
+  const text = new Date(y, m - 1, d).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }

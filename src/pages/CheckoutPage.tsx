@@ -115,6 +115,18 @@ export function CheckoutPage() {
 
       <ShortcutBar />
 
+      <div className="mobile-cart-bar" aria-hidden={modal !== null}>
+        <a href="#cart-title">
+          <span>
+            {state.items.length} {state.items.length === 1 ? 'item' : 'itens'} · ver carrinho
+          </span>
+          <strong>{formatBRL(totals.total)}</strong>
+        </a>
+        <button type="button" className="btn btn-primary" onClick={openPayment} disabled={empty || totals.total <= 0}>
+          Pagamento
+        </button>
+      </div>
+
       {modal?.kind === 'payment' && <PaymentDialog onClose={() => setModal(null)} onFinalize={finalize} />}
 
       {modal?.kind === 'cancel' && (
