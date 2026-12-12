@@ -1,5 +1,5 @@
 import type { Payment, PaymentMethod, Sale } from '../types'
-import { createCartItem } from '../utils/cart'
+import { createCartItem, lineGross } from '../utils/cart'
 import { generatePixPayload } from '../utils/pix'
 import { buildSale } from '../utils/sales'
 import { PRODUCTS } from './products'
@@ -17,7 +17,7 @@ export function generateDemoSales(day: Date, startNumber: number, operator: stri
   ]
   return plans.map((plan, idx) => {
     const items = plan.picks.map(([i, q]) => createCartItem(PRODUCTS[i], q))
-    const subtotal = items.reduce((acc, i) => acc + Math.round(i.unitPrice * i.quantity), 0)
+    const subtotal = items.reduce((acc, i) => acc + lineGross(i), 0)
     const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), plan.hour, plan.minute)
     const payments: Payment[] = []
     let remaining = subtotal

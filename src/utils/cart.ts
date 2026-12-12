@@ -24,7 +24,11 @@ export function normalizeQuantity(quantity: number, unit: CartItem['unit']): num
   return unit === 'un' ? Math.max(1, Math.round(quantity)) : roundQty(quantity)
 }
 
-export const lineGross = (item: CartItem): Cents => Math.round(item.unitPrice * item.quantity)
+/** Preço × quantidade com aritmética inteira (milésimos) e arredondamento meio-para-cima. */
+export const lineGross = (item: CartItem): Cents => {
+  const thousandths = Math.round(item.quantity * 1000)
+  return Math.floor((item.unitPrice * thousandths + 500) / 1000)
+}
 
 export function discountAmount(base: Cents, discount: ItemDiscount | null): Cents {
   if (!discount || base <= 0) return 0
