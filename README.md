@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Godoy94/react-pdv-checkout/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/react-pdv-checkout/actions/workflows/ci.yml)
 
-**Frente de caixa (PDV) web** para varejo/supermercado, feita com **React 18**, **TypeScript** e **Vite**, para a loja fictícia **Sabiá Supermercados**. O operador lança produtos pelo nome ou código de barras (EAN), aplica descontos por item e cupom na venda, recebe em **dinheiro (com troco)**, **cartão de débito**, **cartão de crédito parcelado**, **PIX** ou **dividindo entre várias formas**, emite o **cupom** para impressão e acompanha o **resumo de vendas do dia**.
+**Frente de caixa (PDV) web** para varejo/supermercado, feita com **React 19**, **TypeScript** e **Vite**, para a loja fictícia **Sabiá Supermercados**. O operador lança produtos pelo nome ou código de barras (EAN), aplica descontos por item e cupom na venda, recebe em **dinheiro (com troco)**, **cartão de débito**, **cartão de crédito parcelado**, **PIX** ou **dividindo entre várias formas**, emite o **cupom** para impressão e acompanha o **resumo de vendas do dia**.
 
 Tudo roda no navegador com dados mock locais e `localStorage`: não precisa de backend nem de chave de API.
 
@@ -46,7 +46,7 @@ Tudo roda no navegador com dados mock locais e `localStorage`: não precisa de b
 
 ## 🛠️ Stack
 
-- [React 18](https://react.dev/) com **Context API + `useReducer`** para o estado do PDV
+- [React 19](https://react.dev/) com **Context API + `useReducer`** para o estado do PDV
 - [TypeScript](https://www.typescriptlang.org/) (modo `strict`)
 - [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/)

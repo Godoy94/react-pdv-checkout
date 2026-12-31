@@ -4,7 +4,7 @@ interface Props {
   value: string
   onChange: (value: string) => void
   onSubmit: () => void
-  inputRef: RefObject<HTMLInputElement>
+  inputRef: RefObject<HTMLInputElement | null>
 }
 
 export function ProductSearch({ value, onChange, onSubmit, inputRef }: Props) {
